@@ -1,14 +1,16 @@
 #include <drogon/drogon.h>
-#include "helpers.hpp"
-#include "huffman.hpp"
+#include "src/header/helpers.hpp"
+#include "src/header/huffman.hpp"
 #include <sstream>
+
+using Callback = std::function<void(const drogon::HttpResponsePtr&)>;
 
 /**
  * x64 Native Tools Comand Prompt for VS 2022
  * --------------------------------------------------------------------------
  * 1. cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows
  * 2. cmake --build build --config Release
- * 3. .\build\Release\hello.exe
+ * 3. .\build\Release\compression.exe
  */
 
 /**
@@ -28,7 +30,7 @@ int main() {
     app.registerHandler(
             "/",
             [content](const drogon::HttpRequestPtr&,
-                      std::function<void(const drogon::HttpResponsePtr&)>&& cb)
+                      Callback&& cb)
             {
                 auto resp = drogon::HttpResponse::newHttpResponse();
                 resp->setContentTypeCode(drogon::CT_TEXT_HTML);
@@ -39,7 +41,7 @@ int main() {
         .registerHandler(
             "/user/{user-name}",
             [](const drogon::HttpRequestPtr&,
-               std::function<void(const drogon::HttpResponsePtr&)>&& cb,
+               Callback&& cb,
                const std::string& name)
             {
                 auto resp = drogon::HttpResponse::newHttpResponse();
@@ -51,7 +53,7 @@ int main() {
         .registerHandler(
             "/hello",
             [](const drogon::HttpRequestPtr& req,
-                std::function<void(const drogon::HttpResponsePtr&)>&& cb)
+                Callback&& cb)
             {
                 std::string name = req->getParameter("user");
                 auto resp = drogon::HttpResponse::newHttpResponse();
@@ -64,7 +66,7 @@ int main() {
         .registerHandler(
             "/upload-file-huf",
             [](const drogon::HttpRequestPtr& req,
-                std::function<void(const drogon::HttpResponsePtr&)>&& cb)
+                Callback&& cb)
             {
                 drogon::MultiPartParser fileUpload;
                 if(fileUpload.parse(req) != 0  || fileUpload.getFiles().size() != 1) {
@@ -137,7 +139,7 @@ int main() {
         .registerHandler(
             "/upload-file-decoded",
             [](const drogon::HttpRequestPtr& req,
-                std::function<void(const drogon::HttpResponsePtr&)>&& cb)
+                Callback&& cb)
             {
                 drogon::MultiPartParser fileUpload;
                 if(fileUpload.parse(req) != 0  || fileUpload.getFiles().size() != 1) {

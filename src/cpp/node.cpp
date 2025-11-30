@@ -1,5 +1,4 @@
-#include "node.hpp"
-
+#include "../header/node.hpp"
 
 std::unordered_map<unsigned char, long long> buildFrequencyMap(const std::string& filename) {
     std::ifstream inputFile(filename, std::ios::binary);

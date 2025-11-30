@@ -1,4 +1,11 @@
-#include "huffman.hpp"
+#include "../header/huffman.hpp"
+
+
+void show_codes(const std::unordered_map<unsigned char, std::string>& huffmanCode) {
+    for(auto it : huffmanCode) {
+        std::cout << it.first << " - " << it.second << std::endl;
+    }
+}
 
 
 int compress_file(const std::string& baseFilename) {
@@ -17,7 +24,7 @@ int compress_file(const std::string& baseFilename) {
     std::unordered_map<unsigned char, long long> freqMap = buildFrequencyMap(inputPath);
 
     if (freqMap.empty()) {
-        return 1;
+        return 1; // error; handled in main.cc
     }
 
     std::priority_queue<Node*, std::vector<Node*>, CompareNodes> minHeap;
@@ -57,6 +64,8 @@ int compress_file(const std::string& baseFilename) {
 
     std::cout << "\n--- Huffman Codes Generated ---" << std::endl;
 
+    show_codes(huffmanCode);
+
     std::cout << "\nEncoding file..." << std::endl;
     writeEncoded(root, huffmanCode, inputPath, encodedPath);
 
@@ -69,5 +78,4 @@ int compress_file(const std::string& baseFilename) {
 
 
     return 0; // success
-
 }

@@ -7,10 +7,12 @@ find_package(Drogon CONFIG REQUIRED)
 
 add_executable(compression
     main.cc
-    helpers.cpp
-    huffman.cpp
-    decode.cpp
-    encode.cpp
-    node.cpp
+    src/cpp/helpers.cpp
+    src/cpp/huffman.cpp
+    src/cpp/decode.cpp
+    src/cpp/encode.cpp
+    src/cpp/node.cpp
 )
 target_link_libraries(compression PRIVATE Drogon::Drogon)
+
+# target_include_directories(compression PRIVATE ${CMAKE_SOURCE_DIR}/src/header)
